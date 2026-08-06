@@ -4,7 +4,7 @@ general {
 }
 
 order += "battery 0"
-order += "wireless wlp1s0"
+order += "wireless wlp0s20f3"
 order += "disk /"
 order += "load"
 order += "memory"
