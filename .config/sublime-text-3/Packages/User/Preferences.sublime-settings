@@ -1,6 +1,6 @@
 {
 	"caret_style": "phase",
-	"color_scheme": "Packages/Color Scheme - Default/Mariana.sublime-color-scheme",
+	"color_scheme": "Mariana.sublime-color-scheme",
 	"font_face": "Iosevka",
 	"font_size": 15,
 	"highlight_line": true,
@@ -18,4 +18,6 @@
 	"theme": "Default.sublime-theme",
 	"translate_tabs_to_spaces": false,
 	"trim_trailing_white_space_on_save": true,
+	"dictionary": "Packages/Dictionaries/Swedish.dic",
+	"index_files": true,
 }
