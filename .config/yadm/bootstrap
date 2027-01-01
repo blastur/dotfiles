@@ -19,14 +19,31 @@ ask_yesno() {
 }
 
 join_groups() {
-    # Check if member of 'desired' groups
-    local desired_groups=(audio video wheel input)
+    # Check if member of 'desired' groups. Device access (audio, video, input,
+    # i2c on Arch) is granted by logind/udev, so only admin and distro-specific
+    # groups are needed.
+    local desired_groups=()
+    local distro
+    distro=$(. /etc/os-release && echo "${ID} ${ID_LIKE:-}")
+    case " ${distro} " in
+        *" arch "*)
+            desired_groups=(wheel)
+            ;;
+        *" debian "*)
+            # i2c for ddcutil (dell_kvm_toggle.sh)
+            desired_groups=(sudo i2c)
+            ;;
+        *)
+            echo "warning: unknown distro '${distro% }', not joining any groups" >&2
+            return 0
+            ;;
+    esac
     local new_groups=()
 
     echo "Checking for group membership: ${desired_groups[*]}"
     for grp in "${desired_groups[@]}"; do
         if getent group "${grp}" > /dev/null; then
-            if ! groups | grep -q "${grp}"; then
+            if ! id -nG "${USER}" | tr ' ' '\n' | grep -qx "${grp}"; then
                 new_groups+=("${grp}")
             else
                 echo "- ${grp} already member"
