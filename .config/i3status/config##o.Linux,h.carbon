@@ -4,7 +4,8 @@ general {
 }
 
 order += "battery 0"
-order += "wireless wlp0s20f3"
+order += "ethernet _first_"
+order += "wireless _first_"
 order += "disk /"
 order += "load"
 order += "memory"
@@ -21,7 +22,14 @@ battery 0 {
         low_threshold = 15
 }
 
-wireless wlp1s0 {
+# _first_ since the USB ethernet (via the monitor) gets a port-dependent name
+ethernet _first_ {
+        # if you use %speed, i3status requires root privileges
+        format_up = "E: %ip"
+        format_down = "E: down"
+}
+
+wireless _first_ {
         format_up = "W: (%quality @ %essid, %bitrate) %ip"
         format_down = "W: down"     
 }
