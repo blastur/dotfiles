@@ -1,0 +1,61 @@
+
+[[keyboard.bindings]]
+key = "Return"
+mods = "Shift"
+chars = "\u001B\r"
+
+[[keyboard.bindings]]
+key = "C"
+mods = "Control|Alt"
+action = "Copy"
+
+[[keyboard.bindings]]
+key = "V"
+mods = "Control|Alt"
+action = "Paste"
+
+[[keyboard.bindings]]
+key = "C"
+mods = "Control|Shift"
+action = "ReceiveChar"
+
+[[keyboard.bindings]]
+key = "V"
+mods = "Control|Shift"
+action = "ReceiveChar"
+
+[font]
+normal = { family = "Iosevka", style = "Regular" }
+bold = { family = "Iosevka", style = "Bold" }
+italic = { family = "Iosevka", style = "Italic" }
+bold_italic = { family = "Iosevka", style = "Bold Italic" }
+size = 11
+
+# Matches the urxvt palette in .Xresources
+[colors.primary]
+background = "#303030"
+foreground = "#ffffff"
+
+[colors.cursor]
+text = "CellBackground"
+cursor = "#ffffff"
+
+[colors.normal]
+black = "#2e3436"
+red = "#a31604"
+green = "#447241"
+yellow = "#c1951a"
+blue = "#425387"
+magenta = "#965d98"
+cyan = "#06989a"
+white = "#d3d7cf"
+
+[colors.bright]
+black = "#555753"
+red = "#c60001"
+green = "#27a343"
+yellow = "#d5a30e"
+blue = "#4a5a8d"
+magenta = "#893c8c"
+cyan = "#12bccb"
+white = "#eeeeec"
