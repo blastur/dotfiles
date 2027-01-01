@@ -61,6 +61,11 @@ bindsym $mod+a focus parent
 bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
 bindsym XF86MonBrightnessUp exec brightnessctl set +5%
 
+# volume control (default output), capped at 100%
+bindsym XF86AudioRaiseVolume exec pulsemixer --change-volume +5 --max-volume 100
+bindsym XF86AudioLowerVolume exec pulsemixer --change-volume -5
+bindsym XF86AudioMute exec pulsemixer --toggle-mute
+
 # Toggle display KVM input source between USB-C and DisplayPort
 bindsym Pause exec "dell_kvm_toggle.sh"
 
