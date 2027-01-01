@@ -61,6 +61,9 @@ bindsym $mod+a focus parent
 bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
 bindsym XF86MonBrightnessUp exec brightnessctl set +5%
 
+# Toggle display KVM input source between USB-C and DisplayPort
+bindsym Pause exec "dell_kvm_toggle.sh"
+
 # switch to workspace
 bindsym $mod+1 workspace 1
 bindsym $mod+2 workspace 2
