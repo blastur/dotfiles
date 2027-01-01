@@ -161,6 +161,19 @@ Ubuntu:
 
     $ apt install brightnessctl
 
+### pulsemixer
+
+Adjust volume using dedicated function keys (Sway), or interactively in the
+terminal. Works with both PipeWire (via pipewire-pulse) and PulseAudio.
+
+Ubuntu:
+
+    $ apt install pulsemixer
+
+ArchLinux:
+
+    $ pacman -Sy pulsemixer
+
 ### autorandr (X.org only)
 
 Automatically detect and setup display outputs based on connected monitors.
