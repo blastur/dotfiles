@@ -22,6 +22,10 @@ set $menu alacritty --class 'launcher' --command bash -c 'compgen -c | sort -u |
 for_window [app_id="^launcher$"] floating enable, border none, resize set width 400 px height 100 px, move position center
 bindsym $mod+Escape exec $menu
 
+# network manager (floating terminal with nmtui)
+for_window [app_id="^nmtui$"] floating enable, move position center
+bindsym $mod+n exec alacritty --class 'nmtui' --command nmtui
+
 # focus using the cursor keys
 bindsym $mod+Left focus left
 bindsym $mod+Down focus down

@@ -18,7 +18,8 @@ window manager:
   rxvt-unicode as terminal.
 
 The configs are kept as similar as possible (same font, colors and key
-bindings).
+bindings). There is no tray applet for networking; `$mod+n` opens `nmtui` in
+a floating terminal instead.
 
 NOTE: Sway warns when the proprietary Nvidia driver is in use, which used to
 be a reason to pick i3 on Nvidia machines. Recent Nvidia drivers work with
@@ -55,7 +56,7 @@ i3:
 
 Desktop apps:
 
-    $ pacman -Sy syncthing keepassxc firefox network-manager-applet blueman
+    $ pacman -Sy syncthing keepassxc firefox networkmanager blueman
 
 [Sublime Text](https://www.sublimetext.com/docs/linux_repositories.html#pacman)
 is installed from its own package repository.
@@ -87,7 +88,7 @@ hotplug.
 
 Desktop apps:
 
-    $ apt install syncthing keepassxc firefox network-manager-gnome blueman
+    $ apt install syncthing keepassxc firefox network-manager blueman
 
 On Ubuntu, `firefox` is a snap. For
 [Sublime Text](https://www.sublimetext.com/docs/linux_repositories.html#apt),
