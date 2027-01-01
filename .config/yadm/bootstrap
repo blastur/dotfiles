@@ -96,6 +96,27 @@ install_tools() {
     "${mise}" install && "${mise}" upgrade
 }
 
+enable_keepassxc_ssh_agent() {
+    # Only this setting is managed here; keepassxc.ini itself is not tracked
+    # since it holds a per-install KeeShare private key.
+    local ini_file="${HOME}/.config/keepassxc/keepassxc.ini"
+    # ~/.local/bin may not be in PATH yet on a fresh install
+    local ini_edit="${HOME}/.local/bin/ini-edit"
+
+    if [[ "$("${ini_edit}" get "${ini_file}" SSHAgent Enabled)" == true ]]; then
+        echo "- KeePassXC SSH agent already enabled"
+        return 0
+    fi
+    if pgrep -x keepassxc > /dev/null; then
+        echo "warning: KeePassXC is running, quit it and re-run bootstrap to enable its SSH agent" >&2
+        return 0
+    fi
+
+    echo "Enabling KeePassXC SSH agent..."
+    mkdir -p "$(dirname "${ini_file}")"
+    "${ini_edit}" set "${ini_file}" SSHAgent Enabled true
+}
+
 main() {
     # Reset YADM origin to SSH URL (in case it was cloned using public https URL)
     echo "Resetting YADM origin..."
@@ -110,6 +131,8 @@ main() {
     join_groups
 
     enable_user_services
+
+    enable_keepassxc_ssh_agent
 
     if ask_yesno "Install/upgrade user tools (claude + mise tools)?"; then
         install_tools
