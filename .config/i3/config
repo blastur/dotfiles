@@ -61,6 +61,10 @@ for_window [instance="^launcher$"] floating enable, border none
 bindsym $mod+n exec --no-startup-id urxvt -name nmtui -e nmtui
 for_window [instance="^nmtui$"] floating enable, move position center
 
+# volume mixer (floating terminal with pulsemixer)
+bindsym $mod+s exec --no-startup-id urxvt -name pulsemixer -e pulsemixer
+for_window [instance="^pulsemixer$"] floating enable, move position center
+
 # Toggle between US and SE layouts
 bindsym $mod+Control+Left exec --no-startup-id setxkbmap us
 bindsym $mod+Control+Right exec --no-startup-id setxkbmap se

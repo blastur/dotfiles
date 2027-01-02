@@ -52,7 +52,7 @@ i3:
 
     $ pacman -Sy i3-wm xorg-server xorg-xinit xorg-xrandr xorg-xrdb \
         xorg-xsetroot rxvt-unicode feh i3status i3lock fzf notify-osd \
-        libnotify xclip scrot gxkb autorandr brightnessctl
+        libnotify xclip scrot gxkb autorandr brightnessctl pulsemixer
 
 Desktop apps:
 
@@ -80,7 +80,7 @@ Sway:
 i3:
 
     $ apt install i3 xinit x11-xserver-utils rxvt-unicode feh i3status i3lock \
-        fzf libnotify-bin xclip scrot gxkb autorandr brightnessctl
+        fzf libnotify-bin xclip scrot gxkb autorandr brightnessctl pulsemixer
 
 On i3, run `autorandr -c` to switch to the first detected display
 configuration. It also runs automatically on suspend/resume and monitor
@@ -159,7 +159,6 @@ missing. Package names are the same on Arch and Ubuntu.
 | Package | WM | Purpose |
 |---|---|---|
 | ddcutil | both | Switch monitor input source (KVM), used by `dell_kvm_toggle.sh` (Pause key) |
-| pulsemixer | i3 | Adjust volume in the terminal (already in the Sway list) |
 | brightnessctl | Sway | Screen brightness function keys (already in the i3 list) |
 | redshift | i3 | Adjust color tint based on location and time of day |
 

@@ -30,6 +30,10 @@ bindsym $mod+Escape exec $menu
 for_window [app_id="^nmtui$"] floating enable, move position center
 bindsym $mod+n exec alacritty --class 'nmtui' --command nmtui
 
+# volume mixer (floating terminal with pulsemixer)
+for_window [app_id="^pulsemixer$"] floating enable, move position center
+bindsym $mod+s exec alacritty --class 'pulsemixer' --command pulsemixer
+
 # focus using the cursor keys
 bindsym $mod+Left focus left
 bindsym $mod+Down focus down
