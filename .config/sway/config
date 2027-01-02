@@ -1,6 +1,10 @@
 set $mod Mod4
 
 output "*" background ~/.config/bg.jpg fill
+
+# output profiles (see ~/.config/kanshi/config), reloads kanshi if already running
+exec_always kanshictl reload || kanshi
+
 font Iosevka 11
 
 # Use Mouse+$mod to drag floating windows to their wanted position

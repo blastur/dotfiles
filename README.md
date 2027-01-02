@@ -46,7 +46,7 @@ Base packages:
 Sway:
 
     $ pacman -Sy sway swaybg xorg-xwayland swayidle swaylock fzf i3status \
-        alacritty wl-clipboard polkit grim pulsemixer
+        alacritty wl-clipboard polkit grim pulsemixer kanshi
 
 i3:
 
@@ -75,7 +75,7 @@ Base packages:
 Sway:
 
     $ apt install sway swaybg xwayland swayidle swaylock fzf i3status \
-        alacritty wl-clipboard grim pulsemixer
+        alacritty wl-clipboard grim pulsemixer kanshi
 
 i3:
 
@@ -171,6 +171,16 @@ with "No /dev/i2c devices exist". On Arch, the module is loaded at boot by the
 ddcutil package; if it fails right after a kernel upgrade, reboot.
 
 ## Other setup
+
+### Monitor layout
+
+On Sway, kanshi applies the profile in ~/.config/kanshi/config that matches
+the connected monitors, also on hotplug (e.g. when docking a laptop). All
+machines share the same file. Profiles are written by hand: list the monitors
+with `swaymsg -t get_outputs`, add a profile and run `kanshictl reload`.
+
+On i3, autorandr does the same job. Save the current layout with
+`autorandr --save <name>`.
 
 ### Laptop battery
 

@@ -1,0 +1,8 @@
+# Output profiles for Sway, the counterpart to autorandr on i3. A profile is
+# activated when exactly the outputs it lists are connected. Outputs are
+# identified by "make model serial", see: swaymsg -t get_outputs
+
+profile madrona {
+	output "Samsung Electric Company C27JG5x H4ZN701218" mode 2560x1440 position 0,0
+	output "Dell Inc. DELL U2722DE 5PZ84P3" mode 2560x1440 position 2560,0
+}
