@@ -45,8 +45,8 @@ Base packages:
 
 Sway:
 
-    $ pacman -Sy sway xorg-xwayland swayidle swaylock fzf i3status alacritty \
-        wl-clipboard polkit grim pulsemixer
+    $ pacman -Sy sway swaybg xorg-xwayland swayidle swaylock fzf i3status \
+        alacritty wl-clipboard polkit grim pulsemixer
 
 i3:
 
