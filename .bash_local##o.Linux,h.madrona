@@ -1,4 +1,6 @@
+export DESKTOP_DEFAULT=x11
 export WALLPAPER_MODE=fixed
 
 # Setup Rust environment
 alias rustenv='source ~/.cargo/env'
+

@@ -22,12 +22,24 @@ if [ -n "$BASH_VERSION" ]; then
 		. "$HOME/.bashrc"
 	fi
 
-	if [[ -z $DISPLAY ]] && [[ $(tty) == "/dev/tty1" ]]; then
-		if which startx; then
-			exec startx
-		elif which sway; then
-			export XKB_DEFAULT_LAYOUT=se
-			exec sway --unsupported-gpu
-        fi
+	# Start desktop on tty1. DESKTOP_DEFAULT (sway | x11 | none) is set per host
+	# in ~/.bash_local, which has been sourced via ~/.bashrc above.
+	if [[ -z $DISPLAY && -z $WAYLAND_DISPLAY && $(tty) == "/dev/tty1" ]]; then
+		case "${DESKTOP_DEFAULT:=x11}" in
+			sway)
+				if command -v sway >/dev/null; then
+					export XKB_DEFAULT_LAYOUT=se
+					exec sway --unsupported-gpu
+				fi
+				;;
+			x11)
+				if command -v startx >/dev/null; then
+					exec startx
+				fi
+				;;
+		esac
+		if [[ $DESKTOP_DEFAULT != none ]]; then
+			echo "Could not start desktop '$DESKTOP_DEFAULT' (unknown or not installed)" >&2
+		fi
 	fi
 fi
